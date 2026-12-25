@@ -1,67 +1,87 @@
 # spacii
 
-Космос в терминале, по мотивам `asciiquarium`: звёзды с параллаксом, туманности, галактики, вращающиеся планеты с тенью, кольцами и лунами, корабли, НЛО, спутники, кометы и падающие звёзды. Каждая вселенная генерируется заново.
+English · [Русский](README.ru.md)
 
-Каждые 15–30 секунд что-нибудь происходит: боевая станция прилетает и взрывает планету (а если планеты нет, то корабль), истребители гонятся друг за другом и стреляют, корабли уходят в гиперпространство, проплывают космический кит и медузы, летит астероидный пояс, вспыхивает сверхновая, дрейфует чёрная дыра, НЛО уносит корову. События идут колодой: пока не сыграны все, ни одно не повторяется, и одновременно их идёт не больше двух.
+Deep space for your terminal, inspired by `asciiquarium`: parallax stars, nebulae, galaxies, rotating planets with shadows, rings and moons, ships, UFOs, satellites, comets and shooting stars. Every universe is generated from scratch.
 
-С версии 1.2 объекты взаимодействуют. Чёрная дыра притягивает корабли и камни, закручивает и проглатывает их. Астероид может разбить корабль, и потом прилетает буксир собирать обломки. Патруль с мигалкой гонится за лихачом: тот либо прыгает в гиперпространство, либо его берут лучом на буксир. Ракета стыкуется с орбитальной станцией и уходит. НЛО затягивает лучом астронавта и иногда роняет обратно. Две эскадры встречаются и перестреливаются. Комета бьёт в планету, и кратер светится, пока поворачивается и остывает. Корабль влетает в портал, а из другого портала выходит он же, он же задом наперёд или корова. Звено истребителей проходит по жёлобу боевой станции и пускает торпеду. Машина разгоняется и исчезает во вспышке, оставив две огненные полосы. Автостопщика с полотенцем подбирает грузовик. Силуэт велосипеда пересекает луну. Кит и горшок с петуниями падают сверху. Чёрный монолит проходит над планетой, и в момент выравнивания вспыхивает линия. Кит глотает зонды, медузы разлетаются от кораблей, астронавт машет пролетающим.
+Something happens every 15–30 seconds. A battle station shows up and blows up a planet (or a ship, if there is no planet around), fighters chase and shoot at each other, ships jump to hyperspace, a space whale and jellyfish drift by, an asteroid belt passes, a supernova goes off, a black hole wanders through, a UFO abducts a cow. Events are dealt like a deck of cards: none repeats until all of them have played, and no more than two run at once.
 
-Среди обычных прохожих теперь синяя будка, которая кувыркается, тарелка с гондолами, летающее блюдце на леске, кот в коробке (иногда коробка пуста), зонд-дроид, солнечный парус, радиотарелка, грузовой поезд из контейнеров, патрульный катер и корова. Изредка попадаются чайник и красный автомобиль.
+Since version 1.2 things interact:
 
-Один файл на Python 3.8+, без зависимостей.
+- A black hole pulls in ships and rocks, spins them around and swallows them.
+- An asteroid can wreck a ship, and a tug comes to collect the debris.
+- A patrol with flashing lights chases a speeder, who either escapes to hyperspace or gets towed away by a beam.
+- A rocket docks with an orbital station and leaves.
+- A UFO beams up an astronaut and sometimes drops them back.
+- Two squadrons meet and open fire.
+- A comet hits a planet, and the crater glows as it turns and cools down.
+- A ship flies into a portal, and out of another one comes the same ship, the same ship backwards, or a cow.
+- Fighters run the trench of a battle station and fire a torpedo.
+- A car speeds up and vanishes in a flash, leaving two trails of fire.
+- A hitchhiker with a towel gets picked up by a truck.
+- A bicycle crosses the moon in silhouette.
+- A whale and a pot of petunias fall from above.
+- A black monolith passes over a planet, and a line flares up at the moment of alignment.
+- The whale swallows probes, jellyfish scatter away from ships, and the astronaut waves at passers-by.
 
-## Установка (macOS, Linux)
+Regular traffic includes a tumbling blue box, a saucer with gondolas, a flying saucer on a string, a cat in a box (sometimes the box is empty), a probe droid, a solar sail, a radio dish, a container freight train, a patrol boat and a cow. Once in a while you will spot a teapot or a red car.
+
+One file, Python 3.8+, no dependencies.
+
+## Install (macOS, Linux)
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/Olegg000/spacii/main/install.sh | sh
 ```
 
-Потом:
+Then:
 
 ```sh
 spacii
 ```
 
-Скрипт кладёт `spacii` в `~/.local/bin` и, если этой папки нет в `PATH`, дописывает её в `~/.zshrc`. На macOS нужен `python3`: он ставится командой `xcode-select --install` или уже есть вместе с Homebrew.
+The script puts `spacii` into `~/.local/bin`. If that folder is not in your `PATH`, it adds it to `~/.zshrc` (zsh) or `~/.bash_profile` (bash); in other shells you need to add it yourself. On macOS you need `python3`: install it with `xcode-select --install`, or use the one from Homebrew.
 
-Без установки:
+The installer messages and `spacii --help` are in Russian for now. The keys and options are listed below.
+
+Run without installing:
 
 ```sh
 python3 <(curl -fsSL https://raw.githubusercontent.com/Olegg000/spacii/main/spacii)
 ```
 
-Удалить:
+Uninstall:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/Olegg000/spacii/main/install.sh | sh -s -- --uninstall
 ```
 
-## Клавиши
+## Keys
 
-| Клавиша | Действие |
+| Key | Action |
 | --- | --- |
-| `q` | выход |
-| `p` или пробел | пауза |
-| `r` | новая вселенная |
-| `c` | корабли и события вкл/выкл |
-| `e` | следующее событие сразу |
+| `q` | quit |
+| `p` or space | pause |
+| `r` | new universe |
+| `c` | ships and events on/off |
+| `e` | trigger the next event now |
 
-## Параметры
+## Options
 
-| Параметр | Что делает |
+| Option | What it does |
 | --- | --- |
-| `-c`, `--calm` | без кораблей, только космос |
-| `-t`, `--transparent` | не заливать фон чёрным |
-| `-f N`, `--fps N` | кадров в секунду, по умолчанию 20 |
-| `-s N`, `--seed N` | одна и та же вселенная каждый раз |
-| `--snapshot N` | напечатать один кадр после N шагов и выйти |
+| `-c`, `--calm` | no ships, just space |
+| `-t`, `--transparent` | do not paint the background black |
+| `-f N`, `--fps N` | frames per second, 20 by default |
+| `-s N`, `--seed N` | the same universe every time |
+| `--snapshot N` | print a single frame after N steps and exit |
 
-Лучше всего выглядит в терминале с 256 цветами и на большом окне.
+Looks best in a large window and a 256-color terminal.
 
-## Лицензия
+## License
 
 MIT
 
-## Ещё
+## More
 
-Другие мои мини-игры и странные сайты: [fun.alspio.com](https://fun.alspio.com/).
+My other mini-games and odd little sites (mostly in Russian): [fun.alspio.com](https://fun.alspio.com/).
