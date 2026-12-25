@@ -61,3 +61,7 @@ curl -fsSL https://raw.githubusercontent.com/Olegg000/spacii/main/install.sh | s
 ## Лицензия
 
 MIT
+
+## Ещё
+
+Другие мои мини-игры и странные сайты: [fun.alspio.com](https://fun.alspio.com/).
