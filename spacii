@@ -2710,15 +2710,15 @@ def run(stdscr, args):
 
 def main():
     ap = argparse.ArgumentParser(
-        prog="spacii", description="Космос в терминале. Клавиши: q выход, p пауза, "
-        "r новая вселенная, c корабли вкл/выкл, e событие.")
+        prog="spacii", description="Deep space for your terminal. Keys: q quit, p pause, "
+        "r new universe, c ships on/off, e next event.")
     ap.add_argument("-t", "--transparent", action="store_true",
-                    help="не заливать фон чёрным (для прозрачных терминалов)")
-    ap.add_argument("-c", "--calm", action="store_true", help="без кораблей, только космос")
-    ap.add_argument("-f", "--fps", type=int, default=20, help="кадров в секунду (по умолчанию 20)")
-    ap.add_argument("-s", "--seed", type=int, help="зерно: одна и та же вселенная каждый раз")
+                    help="do not paint the background black (for transparent terminals)")
+    ap.add_argument("-c", "--calm", action="store_true", help="no ships, just space")
+    ap.add_argument("-f", "--fps", type=int, default=20, help="frames per second (default 20)")
+    ap.add_argument("-s", "--seed", type=int, help="the same universe every time")
     ap.add_argument("--snapshot", type=int, metavar="N",
-                    help="напечатать один кадр после N шагов и выйти")
+                    help="print a single frame after N steps and exit")
     ap.add_argument("--event", help=argparse.SUPPRESS)
     ap.add_argument("--width", type=int, help=argparse.SUPPRESS)
     ap.add_argument("--height", type=int, help=argparse.SUPPRESS)
@@ -2728,7 +2728,7 @@ def main():
     if args.snapshot is not None:
         return snapshot(args)
     if not sys.stdout.isatty():
-        sys.exit("spacii: нужен терминал (или --snapshot N)")
+        sys.exit("spacii: needs a terminal (or --snapshot N)")
     import curses
     import locale
     locale.setlocale(locale.LC_ALL, "")

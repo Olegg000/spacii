@@ -42,8 +42,6 @@ spacii
 
 The script puts `spacii` into `~/.local/bin`. If that folder is not in your `PATH`, it adds it to `~/.zshrc` (zsh) or `~/.bash_profile` (bash); in other shells you need to add it yourself. On macOS you need `python3`: install it with `xcode-select --install`, or use the one from Homebrew.
 
-The installer messages and `spacii --help` are in Russian for now. The keys and options are listed below.
-
 Run without installing:
 
 ```sh

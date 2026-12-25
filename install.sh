@@ -5,26 +5,26 @@ URL="https://raw.githubusercontent.com/Olegg000/spacii/main/spacii"
 DIR="${SPACII_DIR:-$HOME/.local/bin}"
 
 if [ "$1" = "--uninstall" ]; then
-  rm -f "$DIR/spacii" && echo "spacii удалён из $DIR"
+  rm -f "$DIR/spacii" && echo "spacii removed from $DIR"
   exit 0
 fi
 
 if ! command -v python3 >/dev/null 2>&1; then
-  echo "Нужен python3. На macOS: xcode-select --install  (или brew install python)" >&2
+  echo "python3 is required. On macOS: xcode-select --install  (or brew install python)" >&2
   exit 1
 fi
 
 mkdir -p "$DIR"
 if [ -f "./spacii" ] && head -1 ./spacii | grep -q python3; then
-  cp ./spacii "$DIR/spacii"            # запуск из клона репозитория
+  cp ./spacii "$DIR/spacii"            # running from a clone of the repository
 else
   curl -fsSL "$URL" -o "$DIR/spacii"
 fi
 chmod +x "$DIR/spacii"
-echo "Установлено: $DIR/spacii"
+echo "Installed: $DIR/spacii"
 
 case ":$PATH:" in
-  *":$DIR:"*) echo "Запуск: spacii" ;;
+  *":$DIR:"*) echo "Run: spacii" ;;
   *)
     case "${SHELL##*/}" in
       zsh) RC="$HOME/.zshrc" ;;
@@ -33,10 +33,10 @@ case ":$PATH:" in
     esac
     if [ -n "$RC" ]; then
       printf '\n# spacii\nexport PATH="%s:$PATH"\n' "$DIR" >> "$RC"
-      echo "Добавил $DIR в PATH ($RC). Откройте новый терминал и запустите: spacii"
+      echo "Added $DIR to PATH ($RC). Open a new terminal and run: spacii"
     else
-      echo "Добавьте $DIR в PATH и запустите: spacii"
+      echo "Add $DIR to your PATH and run: spacii"
     fi
-    echo "Прямо сейчас: $DIR/spacii"
+    echo "To run it right now: $DIR/spacii"
     ;;
 esac
